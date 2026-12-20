@@ -9,8 +9,11 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Notes\Database\Factories\FolderFactory;
 use Modules\Notes\Models\Note;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
+use Modules\Notes\Policies\FolderPolicy;
 
 #[UseFactory(FolderFactory::class)]
+#[UsePolicy(FolderPolicy::class)]
 class Folder extends Model
 {
     /** @use HasFactory<FolderFactory> */
