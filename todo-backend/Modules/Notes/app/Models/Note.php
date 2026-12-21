@@ -4,14 +4,17 @@ namespace Modules\Notes\Models;
 
 use App\Models\User;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Notes\Database\Factories\NoteFactory;
 use Modules\Notes\Models\NoteItem;
 use Modules\Notes\Models\Tag;
+use Modules\Notes\Policies\NotePolicy;
 
 #[UseFactory(NoteFactory::class)]
+#[UsePolicy(NotePolicy::class)]
 class Note extends Model
 {
     /** @use HasFactory<NoteFactory> */

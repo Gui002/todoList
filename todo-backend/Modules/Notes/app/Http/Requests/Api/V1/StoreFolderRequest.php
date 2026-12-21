@@ -13,7 +13,7 @@ class StoreFolderRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:100'],
-            'color' => ['sometime', 'strin', 'in:blue, red, yellow, purple, brown, green, pink'],
+            'color' => ['sometime', 'string', 'in:blue, red, yellow, purple, brown, green, pink'],
             'icon' => ['nullable', 'string', 'max:30']
         ];
     }

@@ -1,15 +1,22 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Modules\Notes\Http\Controllers\NotesController;
 use Modules\Notes\Http\Middleware\DevLogin;
 use Modules\Notes\Http\Controllers\Api\V1\FolderController;
-
-Route::middleware(['auth:sanctum'])->prefix('v1')->group(function () {
-    Route::apiResource('notes', NotesController::class)->only('index')->names('notes');
-});
+use Modules\Notes\Http\Controllers\Api\V1\NoteController;
+use Modules\Notes\Http\Controllers\Api\V1\TagController;
 
 Route::prefix('v1')->name('v1.')->middleware(DevLogin::class)->group(function(){
    Route::apiResource('folders', FolderController::class);
+
+   Route::apiResource('notes', NoteController::class);
+   Route::post('notes/{note}/archive', [NoteController::class, 'archive'])->name('notes.archive');
+   Route::post('notes/{note}/unarchive', [NoteController::class, 'unarchive'])->name('notes.unarchive');
+   Route::post('notes/{note}/restore', [NoteController::class, 'restore'])->name('notes.restore')->withTrashed();
+   Route::delete('notes/{note}/force', [NoteController::class, 'forceDestroy'])->name('notes.force')->withTrashed();
+
+   Route::apiResource('tags', TagController::class);
 });
+
+
     
