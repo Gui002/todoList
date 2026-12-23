@@ -12,6 +12,7 @@
         "php": "^8.3",
         "dedoc/scramble": "^0.13.55",
         "laravel/framework": "^13.17",
+        "laravel/passport": "^13.0",
         "laravel/tinker": "^3.0",
         "nwidart/laravel-modules": "^13.6",
         "spatie/laravel-query-builder": "^7.3"
