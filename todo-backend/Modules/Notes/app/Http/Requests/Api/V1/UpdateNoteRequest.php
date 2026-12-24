@@ -23,8 +23,8 @@ class UpdateNoteRequest extends FormRequest
                              ->where('user_id', $userId)
                              ->whereNull('deleted_at')      
                             ],
-            'tag_id'     => ['sometimes', 'array'],
-            'tags_ids.*' => ['integer', Rule::exists('tags', 'id')->where('user_id', $userId)]
+            'tag_ids'     => ['sometimes', 'array'],
+            'tag_ids.*' => ['integer', Rule::exists('tags', 'id')->where('user_id', $userId)]
         ];
     }
     /**

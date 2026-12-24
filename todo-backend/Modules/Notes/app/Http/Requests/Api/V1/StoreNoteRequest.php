@@ -16,15 +16,15 @@ class StoreNoteRequest extends FormRequest
         return [
             'title'      => ['required', 'string', 'max:100'],
             'body'       =>  ['nullable','string', 'max:20000'],
-            'color'      => ['sometimes', 'string', 'in:yellow, pink, blue, green, purple, orange'],
+            'color'      => ['sometimes', 'string', 'in:yellow,pink,blue,green,purple,orange'],
             'is_pinned'  => ['sometimes', 'boolean'],
             'due_at'     => ['nullable', 'date'],
             'folder_id'  => ['nullable', Rule::exists('folders', 'id')
                              ->where('user_id', $userId)
                              ->whereNull('deleted_at')      
                             ],
-            'tag_id'     => ['sometimes', 'array'],
-            'tags_ids.*' => ['integer', Rule::exists('tags', 'id')->where('user_id', $userId)]
+            'tag_ids'     => ['sometimes', 'array'],
+            'tag_ids.*' => ['integer', Rule::exists('tags', 'id')->where('user_id', $userId)]
         ];
     }
 
